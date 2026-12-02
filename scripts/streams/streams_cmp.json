@@ -1,0 +1,249 @@
+{
+ "Sagittarius": {
+  "in_track": 0.37,
+  "median_deg": 0.46,
+  "p90_deg": 1.19,
+  "covered_1deg": 0.81,
+  "median_dD": -0.06,
+  "mabs_dD": 0.123,
+  "worst_track_pts": [
+   156,
+   150,
+   151
+  ]
+ },
+ "Pal 5": {
+  "in_track": 0.97,
+  "median_deg": 0.21,
+  "p90_deg": 0.87,
+  "covered_1deg": 0.95,
+  "median_dD": 0.027,
+  "mabs_dD": 0.03,
+  "worst_track_pts": [
+   158,
+   156,
+   157
+  ]
+ },
+ "NGC 5466": {
+  "in_track": 0.73,
+  "median_deg": 0.54,
+  "p90_deg": 1.01,
+  "covered_1deg": 0.88,
+  "median_dD": 0.063,
+  "mabs_dD": 0.063,
+  "worst_track_pts": [
+   141,
+   139,
+   140
+  ]
+ },
+ "GD-1": {
+  "in_track": 0.96,
+  "median_deg": 0.47,
+  "p90_deg": 1.21,
+  "covered_1deg": 0.82,
+  "median_dD": -0.024,
+  "mabs_dD": 0.025,
+  "worst_track_pts": [
+   154,
+   146,
+   155
+  ]
+ },
+ "Orphan-Chenab": {
+  "in_track": 0.84,
+  "median_deg": 0.33,
+  "p90_deg": 0.74,
+  "covered_1deg": 0.99,
+  "median_dD": 0.031,
+  "mabs_dD": 0.084,
+  "worst_track_pts": [
+   39,
+   123,
+   158
+  ]
+ },
+ "Jhelum": {
+  "in_track": 0.88,
+  "median_deg": 0.22,
+  "p90_deg": 0.57,
+  "covered_1deg": 0.97,
+  "median_dD": 0.01,
+  "mabs_dD": 0.033,
+  "worst_track_pts": [
+   84,
+   82,
+   83
+  ]
+ },
+ "ATLAS-Aliqa Uma": {
+  "in_track": 0.99,
+  "median_deg": 0.14,
+  "p90_deg": 0.45,
+  "covered_1deg": 0.99,
+  "median_dD": -0.011,
+  "mabs_dD": 0.012,
+  "worst_track_pts": [
+   11,
+   1,
+   0
+  ]
+ },
+ "Phoenix": {
+  "in_track": 1.0,
+  "median_deg": 0.06,
+  "p90_deg": 0.16,
+  "covered_1deg": 1.0,
+  "median_dD": 0.007,
+  "mabs_dD": 0.031,
+  "worst_track_pts": [
+   0,
+   28,
+   13
+  ]
+ },
+ "Indus": {
+  "in_track": 0.91,
+  "median_deg": 0.1,
+  "p90_deg": 0.2,
+  "covered_1deg": 1.0,
+  "median_dD": 0.01,
+  "mabs_dD": 0.063,
+  "worst_track_pts": [
+   86,
+   84,
+   85
+  ]
+ },
+ "Fimbulthul": {
+  "in_track": 0.24,
+  "median_deg": 0.45,
+  "p90_deg": 1.32,
+  "covered_1deg": 0.83,
+  "median_dD": -0.057,
+  "mabs_dD": 0.082,
+  "worst_track_pts": [
+   1,
+   159,
+   0
+  ]
+ },
+ "Gj\u00f6ll": {
+  "in_track": 0.76,
+  "median_deg": 0.43,
+  "p90_deg": 1.53,
+  "covered_1deg": 0.84,
+  "median_dD": -0.088,
+  "mabs_dD": 0.16,
+  "worst_track_pts": [
+   20,
+   13,
+   7
+  ]
+ },
+ "Fj\u00f6rm": {
+  "in_track": 0.84,
+  "median_deg": 0.43,
+  "p90_deg": 1.14,
+  "covered_1deg": 0.81,
+  "median_dD": 0.288,
+  "mabs_dD": 0.288,
+  "worst_track_pts": [
+   151,
+   159,
+   130
+  ]
+ },
+ "M5": {
+  "in_track": 0.11,
+  "median_deg": 0.31,
+  "p90_deg": 0.66,
+  "covered_1deg": 1.0,
+  "median_dD": 0.071,
+  "mabs_dD": 0.071,
+  "worst_track_pts": [
+   19,
+   20,
+   21
+  ]
+ },
+ "M92": {
+  "in_track": 0.55,
+  "median_deg": 0.38,
+  "p90_deg": 0.78,
+  "covered_1deg": 0.94,
+  "median_dD": -0.085,
+  "mabs_dD": 0.085,
+  "worst_track_pts": [
+   2,
+   1,
+   0
+  ]
+ },
+ "Tucana III": {
+  "in_track": 0.94,
+  "median_deg": 0.04,
+  "p90_deg": 0.09,
+  "covered_1deg": 1.0,
+  "median_dD": -0.094,
+  "mabs_dD": 0.094,
+  "worst_track_pts": [
+   78,
+   76,
+   77
+  ]
+ },
+ "Ophiuchus": {
+  "in_track": 0.68,
+  "median_deg": 0.15,
+  "p90_deg": 0.35,
+  "covered_1deg": 1.0,
+  "median_dD": -0.0,
+  "mabs_dD": 0.017,
+  "worst_track_pts": [
+   139,
+   143,
+   138
+  ]
+ },
+ "C-19": {
+  "in_track": 0.46,
+  "median_deg": 0.4,
+  "p90_deg": 1.22,
+  "covered_1deg": 0.82,
+  "median_dD": 0.002,
+  "mabs_dD": 0.032,
+  "worst_track_pts": [
+   157,
+   158,
+   159
+  ]
+ },
+ "Cetus-Palca": {
+  "in_track": 0.36,
+  "median_deg": 0.42,
+  "p90_deg": 0.98,
+  "covered_1deg": 0.92,
+  "median_dD": -0.195,
+  "mabs_dD": 0.195,
+  "worst_track_pts": [
+   8,
+   1,
+   0
+  ]
+ },
+ "LMS-1": {
+  "in_track": 0.67,
+  "median_deg": 0.18,
+  "p90_deg": 0.59,
+  "covered_1deg": 0.95,
+  "median_dD": -0.037,
+  "mabs_dD": 0.037,
+  "worst_track_pts": [
+   148,
+   150,
+   151
+  ]
+ }
+}

@@ -1,0 +1,9 @@
+{
+  "name": "galactic-flight-simulator",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Galactic Flight Simulator (PC; browser / PWA)",
+  "scripts": {
+    "serve": "npx --yes http-server docs -p 8080 -c-1"
+  }
+}
