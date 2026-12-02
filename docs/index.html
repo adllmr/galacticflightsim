@@ -848,7 +848,7 @@
 
   <div class="menu show" id="startMenu" role="dialog" aria-labelledby="menuTitle">
     <div class="menu-head">
-      <h1 id="menuTitle">Galactic Flight Simulator <small class="app-ver" id="appVer" title="This version (the offline cache's, sw.js)">v167.101</small></h1>
+      <h1 id="menuTitle">Galactic Flight Simulator <small class="app-ver" id="appVer" title="This version (the offline cache's, sw.js)">v167.103</small></h1>
       <div class="menu-links">
         <button class="textbtn" id="menuHelp">How to play</button>
         <button class="textbtn" id="menuAbout">The physics</button>
@@ -949,7 +949,7 @@
     <li><b>Speed up time.</b> Press <span class="kc">.</span> to make time go faster and <span class="kc">,</span> to slow it down. Press <span class="kc">/</span> to go back to real time. At 1&nbsp;Myr/s the constellations deform as you watch. At 100&nbsp;Myr/s you go round the Galaxy in a few seconds.</li>
     <li><b>Open the map.</b> Press <span class="kc">V</span>. You see the Galaxy from above, with its bar, the Lagrange points and the clusters. The cyan line is your future orbit if you don't fire the engine.</li>
     <li><b>Choose a target.</b> Press <span class="kc">L</span> (Find) and type a name, such as <i>Vega</i> or <i>Omega Centauri</i>. Click it in the list. Its factfile opens, and the target is marked in orange.</li>
-    <li><b>Plan a journey.</b> Click <b>Journey</b> (<span class="kc">Alt</span>+<span class="kc">K</span>). Choose <b>Orbit</b>, then <b>Plan</b> (until you accept a route or close the planner, the map moves to the journey's frame, the Galaxy's between the stars or the star's within a planetary system, and zooms to show you and the target). Pick one of the routes offered (<i>Fastest</i>, <i>Cheapest</i> or <i>Balanced</i>), then <b>Accept</b> and <b>Execute all</b>. The ship turns, fires, cruises at high time warp and arrives in orbit.</li>
+    <li><b>Plan a journey.</b> Click <b>Journey</b> (<span class="kc">Alt</span>+<span class="kc">K</span>). Choose <b>Orbit</b>, then <b>Plan</b> (until you accept a route or close the planner, the map moves to the journey's frame, the Galaxy's between the stars or the star's within a planetary system, and zooms to show you and the target; meanwhile an SAS mode measured in the frame, such as prograde or centre, is held on Kill rotation so the ship doesn't turn, and put back afterwards). Pick one of the routes offered (<i>Fastest</i>, <i>Cheapest</i> or <i>Balanced</i>), then <b>Accept</b> and <b>Execute all</b>. The ship turns, fires, cruises at high time warp and arrives in orbit.</li>
     <li><b>Go somewhere else.</b> Press <span class="kc">M</span> for the menu and choose another start. <b>Resume flight</b> takes you back to the flight you left.</li>
   </ol>
   <div class="tip"><b>Why so slow?</b> The default ship, an antimatter rocket, accelerates at 1&nbsp;g, ten times the Daedalus design's peak, but it still takes about three hours to change your speed by 100&nbsp;km/s. Orbits round the Galaxy take hundreds of millions of years. So you fly as real spacecraft do: one short burn, then a long coast on the orbit gravity gives you.</div>
@@ -6672,7 +6672,7 @@ const shipRates = (wx, wy, wz) => { const S = ship; return [wx * S.ux + wy * S.u
    steering and holds the nose exactly on the target, re-aimed at the end of every tick (sasSnap).
    Manual input releases it. Below that rate (all ordinary flight) it steers with the wheels. */
 const SAS_LOCK_ON = 0.6 / 60, SAS_LOCK_OFF = 0.4 / 60;   // radians per tick
-let sasLock = false;
+let sasLock = false, SAS_FF0 = null;   // (v167.102: the target's turning rate last tick)
 // the SAS target: direction (dx, dy, dz) in the bar's frame and its own rotation rate ff (ship axes,
 // per tick), so the nose keeps up with it rather than lagging behind; null for 'off' and 'kill'
 /* (v167.46) Centre held on a body other than the frame's: at a planet's L3-L5 the frame is the star's, the nose on the planet. Cleared
@@ -6766,7 +6766,14 @@ function sasTorque() {
   // the tick). On release (the target has slowed: lower warp, or further out) the ship takes the
   // target's present turning rate, so the wheels carry on smoothly rather than inherit a fast spin.
   const wasLocked = sasLock;
-  sasLock = Math.hypot(ff[0], ff[1]) > (sasLock ? SAS_LOCK_OFF : SAS_LOCK_ON);
+  /* (v167.102, the user: on the plunging orbit round Sgr A*, at high warp near the pass, the nose fell behind the centre marker, by up to
+     7 deg) also locked while the target's turning rate changes faster than the wheels can follow (its change in a tick over half their
+     ROT_ACC), or while the nose is over 0.02 deg off a target turning at over 0.02 rad/s (real): before, only by the rate (0.6 rad/s on,
+     0.4 off), and the pass's swiftly rising rate ran away from the wheels below it, then the falling one after it */
+  const fr = Math.hypot(ff[0], ff[1]), dfr = SAS_FF0 ? Math.hypot(ff[0] - SAS_FF0[0], ff[1] - SAS_FF0[1]) : 0; SAS_FF0 = [ff[0], ff[1]];
+  let offA = 0; { const v0 = Math.hypot(dx, dy, dz); if (v0 > 1e-12) offA = Math.acos(Math.max(-1, Math.min(1, (S.fx * dx + S.fy * dy + S.fz * dz) / v0))); }
+  const fast = dfr > 0.5 * ROT_ACC || (fr > 0.02 / 60 && offA > 0.02 * Math.PI / 180);
+  sasLock = fr > (sasLock ? SAS_LOCK_OFF : SAS_LOCK_ON) || (fast && (sasLock || fr > 0.02 / 60));
   if (sasLock) { S.wy = 0; S.wp = 0; return [0, 0, Math.max(-ROT_ACC, Math.min(ROT_ACC, -S.wr))]; }   // (v167.41: the roll free while locked: the pilot's, braked when let go)
   if (wasLocked) { S.wy = ff[0]; S.wp = ff[1]; S.wr = ff[2]; }
   out[2] = ff[2] - S.wr;                             // roll: turn only with the target
@@ -20495,11 +20502,16 @@ function jMoonGrid(Y, I, t0, lead) {
 function jViewBack() {
   const v = J.view; if (!v) return; J.view = null;
   if (v.k < 0) { mwRotating = v.rot; setFrame(-1, !v.rot); } else setFrame(v.k);
+  if (v.sasHeld && sasMode === 'kill' && sasAuto) setSas(v.sas, v.sasAuto, v.sasCb);   // (v167.103: the pilot's SAS mode back, in its own frame)
   frameUpdate(); userZoom = v.z; scale = fitScale * userZoom; mapPan = v.pan.slice(); placeView();
 }
 function jViewFit() {
   const k = targetBody, C = SAT_CFG; if (!(k >= 0) || !C || galaxy !== 'mw' || menuOpen()) return;
-  if (!J.view) J.view = { k: frameBody, rot: rotatingFrame, z: userZoom, pan: mapPan.slice() };
+  /* (v167.103, the user: planning a journey, the ship turned with the frame's change) an SAS mode measured in the frame (prograde, retrograde,
+     centre, anti-centre) would turn the ship to the new frame's: held on Kill rotation meanwhile (the attitude kept), the mode put back
+     with the view unless the pilot has chosen another since */
+  if (!J.view) { J.view = { k: frameBody, rot: rotatingFrame, z: userZoom, pan: mapPan.slice(), sas: sasMode, sasAuto, sasCb: SAS_CB };
+    if (['pro', 'retro', 'centre', 'anti'].includes(sasMode)) { setSas('kill', true); J.view.sasHeld = true; } }
   const L = plList(); let hs = -1;
   if (isPlBody(k)) { const p = L[plIdx(k)]; if (!p || p.moon) return; hs = p.k; }   // (to the Moon, or its Lagrange points: the Earth's frame, as it is)
   else if (isPllBody(k)) { const q = pllOf(k), p = q ? L[q.i] : null; if (!p || p.moon) return; hs = p.k; }

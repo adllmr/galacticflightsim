@@ -1,5 +1,5 @@
 // Offline cache for the PWA build. Bump VERSION whenever you change any file in www/.
-const VERSION = 'gfs-v167.101';
+const VERSION = 'gfs-v167.103';
 const FILES = [
   './',
   'index.html',

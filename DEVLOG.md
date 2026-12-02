@@ -3411,3 +3411,11 @@ Tests: `v166_test.py` (in the quick set: arms, light, live). Changed: v160_test 
 ## v167.101: the game's own domain, galacticflightsim.com
 
 **Asked by the user (2 Dec):** the public GitHub repository is made by `scripts/make_repo.sh OUTDIR` (www/ becomes docs/, served by GitHub Pages; README becomes DEVLOG.md, the public README, LICENSE and .gitignore from `repo_README.md`, `repo_LICENSE`, `repo_gitignore`; no wheels, screenshots, test page or internal notes). `www/CNAME` (galacticflightsim.com) and `www/.nojekyll` go with it. The help's Credits and licences: the code's MIT licence and the game's home, galacticflightsim.com.
+
+## v167.102: SAS Centre keeps up through a close pass of Sgr A*
+
+**Reported by the user (2 Dec):** on the plunging orbit round Sgr A*, at high warp near the pass, the nose fell behind the centre marker (measured: up to 0.75 deg at warp level 6, 7 deg at level 7). The SAS locks the nose onto its target (`sasSnap`) only above a turning rate (0.6 rad/s on, 0.4 off); through the pass the rate rose and fell faster than the reaction wheels can follow below that. Now `sasTorque` also locks while the target's rate changes by over half the wheels' `ROT_ACC` in a tick, or while the nose is over 0.02 deg off a target turning at over 0.02 rad/s (`SAS_FF0`: last tick's rate). Now at most 0.075 deg (the tick after a release). **Tests:** new v167_102 (levels 6 and 7 within 0.2 deg); lock_test, v167_41, smoke pass; launch_test's "SAS locked on a cluster centre at 1 Myr/s (NGC 104)" fails about two runs in three on v167.101 too (5-9 deg; pre-existing, on the roadmap).
+
+## v167.103: planning a journey no longer turns the ship
+
+**Reported by the user (2 Dec):** v167.98's planning view changes the frame, and an SAS mode measured in the frame (prograde, retrograde, centre, anti-centre) then turned the ship to the new frame's (from LEO on Centre, planning to Mars: towards the Sun). Now `jViewFit` holds the SAS on Kill rotation (automatic) while planning, and `jViewBack` puts the pilot's mode back (with its centre body) on Accept or closing the planner, unless the pilot has chosen another meanwhile. **Help:** Getting started (Plan). **Tests:** probe (LEO on Centre, Plan to Mars: the nose moved 0.05 deg in 3 s; Centre back after closing); smoke.
