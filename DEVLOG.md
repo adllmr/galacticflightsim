@@ -3419,3 +3419,7 @@ Tests: `v166_test.py` (in the quick set: arms, light, live). Changed: v160_test 
 ## v167.103: planning a journey no longer turns the ship
 
 **Reported by the user (2 Dec):** v167.98's planning view changes the frame, and an SAS mode measured in the frame (prograde, retrograde, centre, anti-centre) then turned the ship to the new frame's (from LEO on Centre, planning to Mars: towards the Sun). Now `jViewFit` holds the SAS on Kill rotation (automatic) while planning, and `jViewBack` puts the pilot's mode back (with its centre body) on Accept or closing the planner, unless the pilot has chosen another meanwhile. **Help:** Getting started (Plan). **Tests:** probe (LEO on Centre, Plan to Mars: the nose moved 0.05 deg in 3 s; Centre back after closing); smoke.
+
+## v167.104: for search engines and link previews
+
+**Asked by the user (3 Dec: Google still showed an old version):** a description, canonical link and link-preview (Open Graph, Twitter) tags in the page's head, the title "Galactic Flight Simulator: fly through a realistic Milky Way"; `www/robots.txt` (all allowed, the sitemap named) and `www/sitemap.xml`. Also: the site now behind Cloudflare's proxy (the user, 3 Dec); some networks block it as a newly seen domain for now. **Tests:** smoke.
